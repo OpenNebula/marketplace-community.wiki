@@ -1,11 +1,12 @@
 # How to add community marketplace to an OpenNebula deployment
 
-OpenNebula Community Marketplace provides a simple way to integrate your cloud with popular application/image providers created by OpenNebula Community. Think of them as external datastores.
+OpenNebula Community Marketplace provides a simple way to integrate your cloud with popular application/image providers created by OpenNebula Community. Think of them as external datastores (more info on marketplaces and appliances can be found [here](https://docs.opennebula.io/6.8/marketplace/index.html)).
 
 Please, find below a set of steps need to be performed either via graphical web interface or command line one to add a community marketplace to an OpenNebula deployment.
 
 ## FireEdge
 To add the OpenNebula Community Marketplace (CM) via OpenNebula graphical web interface called FireEdge Sunstone, please, perform the following steps.
+
 Log into Firedge Sunstone web interface as oneadmin user.
 Go to “**Storage**” -> “**Marketplaces**”:
 ![fireedge_marketplace_screenshot_20240530_194331](https://github.com/OpenNebula/marketplace-community/assets/148052264/a0ee297b-c26e-467c-b9e1-de2d20363555)
@@ -24,6 +25,24 @@ After all these steps the OpenNebula Community Marketplace should appear in the 
 
 
 ## CLI
+Create config file for community-marketplace:
+```bash
+cat << EOF > community-marketplace.conf  
+NAME        = "OpenNebula Community"
+MARKET_MAD  = one
+ENDPOINT    = "https://community-marketplace.opennebula.io"
+DESCRIPTION = "OpenNebula Community Marketplace"
+EOF
+```
 
+Create a marketplace from that configuration file:
+```bash
+onemarket create community-marketplace.conf
+```
+
+Check if the community marketplace has been created:
+```bash
+onemarket list
+```
 
 
