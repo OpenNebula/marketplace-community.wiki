@@ -4,7 +4,7 @@ OpenNebula Community Marketplace provides a simple way to integrate your cloud w
 
 Please, find below a set of steps need to be performed either via graphical web interface or command line one to add a community marketplace to an OpenNebula deployment.
 
-## FireEdge
+## Sunstone
 To add the OpenNebula Community Marketplace (CM) via OpenNebula graphical web interface called FireEdge Sunstone, please, perform the following steps.
 
 Log into Firedge Sunstone web interface as oneadmin user.
