@@ -8,6 +8,7 @@ Please, find below a set of steps need to be performed either via graphical web 
 To add the OpenNebula Community Marketplace (CM) via OpenNebula graphical web interface called FireEdge Sunstone, please, perform the following steps.
 
 Log into Firedge Sunstone web interface as oneadmin user.
+
 Go to “**Storage**” -> “**Marketplaces**”:
 ![fireedge_marketplace_screenshot_20240530_194331](https://github.com/OpenNebula/marketplace-community/assets/148052264/a0ee297b-c26e-467c-b9e1-de2d20363555)
 
