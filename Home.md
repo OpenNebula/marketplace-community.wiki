@@ -15,7 +15,7 @@ Go to “**Storage**” -> “**Marketplaces**”:
 Click on “+” button:
 ![fireedge_marketplace_create_Screenshot_20240530_194420](https://github.com/OpenNebula/marketplace-community/assets/148052264/a73e8ddd-f37c-4d7b-a198-90457dae2111)
 
-Provide the values for "**Name**" (e.g. "OpenNebula Community"), "**Description**" (e.g. "OpenNebula Community MarketPlace") and "**Storage backend**" ("OpenNebula Systems" has to be chosen) fields. Then click on the "**Next**" button located at the right top cornet of the screen as shown on the picture below:
+Provide the values for "**Name**" (e.g. "OpenNebula Community"), "**Description**" (e.g. "OpenNebula Community MarketPlace") and "**Storage backend**" ("OpenNebula Systems" has to be chosen) fields. Then click on the "**Next**" button located at the right top corner of the screen as shown on the picture below:
 ![fireedge_marketplace_create_fields_step1_Screenshot_20240530_194700](https://github.com/OpenNebula/marketplace-community/assets/148052264/aabb7c81-7dd4-4f2b-8648-ee53a9fdc375)
 
 Specify ``https://community-marketplace.opennebula.io`` in the "**Endpoint URL for marketplace**" field and click "**Finish**" button:
