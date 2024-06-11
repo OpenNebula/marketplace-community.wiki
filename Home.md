@@ -31,7 +31,7 @@ Create config file for community-marketplace:
 cat << EOF > community-marketplace.conf  
 NAME        = "OpenNebula Community"
 MARKET_MAD  = one
-ENDPOINT    = "https://community-marketplace.opennebula.io"
+ENDPOINT    = "https://community-marketplace.opennebula.io/"
 DESCRIPTION = "OpenNebula Community Marketplace"
 EOF
 ```
