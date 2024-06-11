@@ -1,6 +1,7 @@
-* [Home](Home)
-  * [Add using Sunstone](Home#sunstone)
-  * [Add using CLI](Home#cli)
+**[Home](Home)**
+* [Marketplace Instrucctions](marketplace_start)
+  * [Add using Sunstone](marketplace_start#sunstone)
+  * [Add using CLI](marketplace_start#cli)
 * Community Apps
   * Lithops
     * [Release Notes](lithops_release)
