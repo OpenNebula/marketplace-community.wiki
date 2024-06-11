@@ -4,7 +4,7 @@ OpenNebula Community Marketplace provides a simple way to integrate your cloud w
 
 ## Contents
 
-* [Marketplace Instrucctions](marketplace_start)
+* [Marketplace Instructions](marketplace_start)
   * [Add using Sunstone](marketplace_start#sunstone)
   * [Add using CLI](marketplace_start#cli)
 * Community Apps
