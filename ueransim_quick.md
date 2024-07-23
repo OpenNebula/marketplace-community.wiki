@@ -16,7 +16,7 @@ We'll be using OneKE version 1.29, the airgapped variant. You can use Susntone i
 onemarketapp export -d default 'Service OneKE 1.29 Airgapped' OneKE1.29
 ```
 
-You'll need to wait for the images to download and be ready. All the associated resources would look like this:
+Wait for the images to download and be ready. All the associated resources would look like this:
 
 ```shell
 > onetemplate list
@@ -51,7 +51,7 @@ You'll need to wait for the images to download and be ready. All the associated 
       "cardinality": 3,
 ...
 ```
-* Update the OneKE master/worker node `CPU_MODEL` 
+* Update the `CPU_MODEL` the OneKE master/worker VM templates
 ```shell
 > onetemplate update OneKE1.29-master-1
 ...
@@ -62,7 +62,7 @@ CPU_MODEL=[
 
 ## Instantiate OneKE
 
-We'll be using longhorn persistent storage as it is required by the MongoDB pod deployed by Open5GS. Additionally, we'll need MetalLB to expose a full IP for the AMF LoadBalancer service, as this requires SCTP trasnport. The last piece of information you need is:
+We'll be using longhorn persistent storage as it is required by the MongoDB pod deployed by Open5GS. Additionally, we'll need MetalLB to expose a full IP for the AMF LoadBalancer service, as this requires SCTP trasnport. Gather the following information:
 
 * Virtual Network ID of the public network (``0`` in the example below)
 * Virtual Network ID of the OneKE private network (``1`` in the example below)
@@ -70,7 +70,7 @@ We'll be using longhorn persistent storage as it is required by the MongoDB pod 
 
 Now you can create a file with all this configuration parameters. 
 
- :warning: Note ``network_values`` and ``ONEAPP_K8S_METALLB_RANGE`` attributes that **needs to be updated** with your own information:
+ :warning: Note ``network_values`` and ``ONEAPP_K8S_METALLB_RANGE`` attributes **need to be updated** with your own information:
 
 ```shell
 $ cat >./OneKE5G-instantiate <<'EOF'
@@ -137,7 +137,7 @@ The deployment of the full cluster will take several minutes. Wait till the flow
 
 ## Configure your Kubernetes Client
 
-We'll need to interact with the Kubernetes cluster. For your convinience grab the kubeconfig file using the master VM (``master_0_(service_19)`` in our example):
+We'll need to interact with the Kubernetes cluster. For your convenience grab the kubeconfig file using the master VM (``master_0_(service_19)`` in our example):
 ```shell
 onevm show 'master_0_(service_19)' --json | jq -r '.VM.USER_TEMPLATE.ONEKE_KUBECONFIG|@base64d' > oneke.kubeconfig
 ```
@@ -156,14 +156,14 @@ oneke-ip-192-168-150-6   Ready    <none>                      6m4s    v1.29.4+rk
 
 # Step 2. Deploy Open5GS core
 ## Create a configuration file for the service
-We'll be setting some values for the AMF and UPF components. This settings needs to be consistent with that used by the UERANSIM appliance below. For AMF configuration the key parameters are the mobile network configuration (the Mobile Country Code value ``mcc`` and the Mobile Network Code value ``mnc``):
+We'll be setting some values for the AMF and UPF components. These settings need to be consistent with that used by the UERANSIM appliance below. For AMF configuration the key parameters are the mobile network configuration (the Mobile Country Code value ``mcc`` and the Mobile Network Code value ``mnc``):
 ```yaml
       - plmn_id:
           mcc: "999"
           mnc: "70"
 ```
 
-For UPF configuration, the following block is defined block is used:
+The UPF configuration is defined by the following block:
 ```yaml
 upf:
   config:
@@ -175,7 +175,7 @@ upf:
       type: LoadBalancer
       loadBalancerIP: "192.168.150.60"
 ```
-The key parameter here is the gptu configuration. The deployment of the Open5GS core uses a k8s service type LoadBalancer to expose UPF endpoint (default setting in the chart is the ClusterIP). This IP is used to setup GTP tunnels between UE and UPF. 
+The key parameter here is the gptu configuration. The deployment of the Open5GS core uses a k8s service of type LoadBalancer to expose UPF endpoint (default setting in the chart is the ClusterIP). This IP is used to setup GTP tunnels between UE and UPF. 
 
 :warning: Select the IP within the MetalLB range defined above
 
@@ -285,7 +285,7 @@ REVISION: 1
 TEST SUITE: None
 ```
 
-And simply wait till the service is ready:
+And wait till the service is ready:
 ```shell 
 >  kubectl --kubeconfig oneke.kubeconfig -n open5gs get pod
 NAME                                READY   STATUS    RESTARTS      AGE
@@ -364,5 +364,141 @@ VM NICS
   0 public               vbr0         172.20.0.3      02:00:ac:14:00:03
   1 k8s Network          onebr55      192.168.150.1   02:00:c0:a8:96:01
 
-### Update the UERANSIM template
+### Update the UERANSIM template and instantiate
 We just need to input the above information so the UERANSIM appliance can auto-configure the UE and gNB services:
+```shell
+onetemplate update UERANSIM
+...
+CONTEXT=[
+  NETWORK="YES",
+  ONEAPP_UERAN_AMF_IP="192.168.150.50",
+  ONEAPP_UERAN_CORE_SUBNET="192.168.150.0/24",
+  ONEAPP_UERAN_NETWORK_MCC="999",
+  ONEAPP_UERAN_NETWORK_MNC="70",
+  ONEAPP_UERAN_VNF_IP="172.20.0.3",
+  SET_HOSTNAME="$NAME",
+  SSH_PUBLIC_KEY="$USER[SSH_PUBLIC_KEY]" ]
+...
+```
+
+:warning: Update ``ONEAPP_UERAN_AMF_IP``, ``ONEAPP_UERAN_VNF_IP`` and ``ONEAPP_UERAN_CORE_SUBNET`` with the values you gather from your deployment.
+
+Now simple instantiate the template
+```shell
+onetemplate instantiate UERANSIM --name UERANSIM
+ID: 179
+```
+
+# Step 4. Verification and troubleshooting
+
+You can now login in the UERANSIM through SSH:
+```shell
+> onevm ssh UERANSIM
+Warning: Permanently added '172.20.0.4' (ED25519) to the list of known hosts.
+Welcome to Ubuntu 22.04.4 LTS (GNU/Linux 5.15.0-116-generic x86_64)
+
+ * Documentation:  https://help.ubuntu.com
+ * Management:     https://landscape.canonical.com
+ * Support:        https://ubuntu.com/pro
+...
+    ___   _ __    ___
+   / _ \ | '_ \  / _ \   OpenNebula Service Appliance
+  | (_) || | | ||  __/
+   \___/ |_| |_| \___|
+
+ All set and ready to serve 8)
+
+Last login: Tue Jul 23 07:07:06 2024 from 172.20.0.1
+```
+
+You should see the UERANSIM processes
+```shell
+> ps -celfa | grep ueran
+0 S root        1725    1645 TS   19 - 172698 do_sel 07:09 pts/0   00:00:12 /opt/UERANSIM/build/nr-gnb -c /opt/UERANSIM/config/ueransim-gnb.yaml
+0 S root        1737    1645 TS   19 - 137609 do_sel 07:09 pts/0   00:00:15 /opt/UERANSIM/build/nr-ue -c /opt/UERANSIM/config/ueransim-ue.yaml
+```
+
+As well as a tun device for the UE Internet connection if the data plane (U-plane) session between UE and 5G core has been successfully established:
+
+```shell
+> ip address
+...
+3: uesimtun0: <POINTOPOINT,PROMISC,NOTRAILERS,UP,LOWER_UP> mtu 1400 qdisc fq_codel state UNKNOWN group default qlen 500
+    link/none
+    inet 10.45.0.2/32 scope global uesimtun0
+       valid_lft forever preferred_lft forever
+    inet6 fe80::1a57:180d:91eb:116d/64 scope link stable-privacy
+       valid_lft forever preferred_lft forever
+```
+
+At this point it should be possible to test data plane connection using regular ping over tun interface:
+```shell
+> ping -c3 -I uesimtun0 8.8.8.8
+PING 8.8.8.8 (8.8.8.8) from 10.45.0.2 uesimtun0: 56(84) bytes of data.
+64 bytes from 8.8.8.8: icmp_seq=1 ttl=115 time=11.5 ms
+64 bytes from 8.8.8.8: icmp_seq=2 ttl=115 time=9.83 ms
+64 bytes from 8.8.8.8: icmp_seq=3 ttl=115 time=10.5 ms
+
+--- 8.8.8.8 ping statistics ---
+3 packets transmitted, 3 received, 0% packet loss, time 2004ms
+rtt min/avg/max/mdev = 9.830/10.596/11.458/0.668 ms
+```
+
+If you the UE tun interface is missing, most likely the connection between RAN and 5G core wasn’t successful. First it is recommended to look into gNodeB logs. During the initial startup, gNodeB logs are forwarded to ``/var/log/gnb.log``. The key item to investigate within gNB log is the status of the SCTP session between gNB and 5G core AMF. 
+
+Below is the example of successful session establishment:
+```
+UERANSIM v3.2.6
+[2024-07-23 07:09:30.783] [sctp] [info] Trying to establish SCTP connection... (192.168.150.50:38412)
+[2024-07-23 07:09:30.787] [sctp] [info] SCTP connection established (192.168.150.50:38412)
+[2024-07-23 07:09:30.787] [sctp] [debug] SCTP association setup ascId[3]
+[2024-07-23 07:09:30.788] [ngap] [debug] Sending NG Setup Request
+[2024-07-23 07:09:30.796] [ngap] [debug] NG Setup Response received
+[2024-07-23 07:09:30.796] [ngap] [info] NG Setup procedure is successful
+```
+
+Sometimes in the logs it is explicitly mentioned that SCTP connection can’t be established. In this case the most common cause is the data plane connectivity between UERANSIM appliance and AMF subnetwork. Check that routes are in place:
+```shell
+> ip route
+...
+192.168.150.0/24 via 172.20.0.3 dev eth0
+```
+
+During initial startup, UE logs are forwarded to /var/log/ue.log. Below is example of successful session establishment between the UE and 5G core:
+```
+UERANSIM v3.2.6
+[2024-07-23 07:09:46.928] [nas] [info] UE switches to state [MM-DEREGISTERED/PLMN-SEARCH]
+[2024-07-23 07:09:46.929] [rrc] [debug] UE[1] new signal detected
+[2024-07-23 07:09:46.931] [rrc] [debug] New signal detected for cell[1], total [1] cells in coverage
+[2024-07-23 07:09:46.931] [nas] [info] Selected plmn[999/70]
+[2024-07-23 07:09:46.931] [rrc] [info] Selected cell plmn[999/70] tac[1] category[SUITABLE]
+[2024-07-23 07:09:46.931] [nas] [info] UE switches to state [MM-DEREGISTERED/PS]
+[2024-07-23 07:09:46.931] [nas] [info] UE switches to state [MM-DEREGISTERED/NORMAL-SERVICE]
+[2024-07-23 07:09:46.932] [nas] [debug] Initial registration required due to [MM-DEREG-NORMAL-SERVICE]
+[2024-07-23 07:09:46.932] [nas] [debug] UAC access attempt is allowed for identity[0], category[MO_sig]
+[2024-07-23 07:09:46.932] [nas] [debug] Sending Initial Registration
+[2024-07-23 07:09:46.934] [nas] [info] UE switches to state [MM-REGISTER-INITIATED]
+[2024-07-23 07:09:46.934] [rrc] [debug] Sending RRC Setup Request
+[2024-07-23 07:09:46.934] [rrc] [info] RRC Setup for UE[1]
+[2024-07-23 07:09:46.935] [rrc] [info] RRC connection established
+[2024-07-23 07:09:46.935] [rrc] [info] UE switches to state [RRC-CONNECTED]
+[2024-07-23 07:09:46.935] [nas] [info] UE switches to state [CM-CONNECTED]
+[2024-07-23 07:09:46.935] [ngap] [debug] Initial NAS message received from UE[1]
+[2024-07-23 07:09:46.951] [nas] [debug] Authentication Request received
+[2024-07-23 07:09:46.952] [nas] [debug] Received SQN [0000000000E1]
+[2024-07-23 07:09:46.952] [nas] [debug] SQN-MS [000000000000]
+[2024-07-23 07:09:46.958] [nas] [debug] Security Mode Command received
+[2024-07-23 07:09:46.958] [nas] [debug] Selected integrity[2] ciphering[0]
+[2024-07-23 07:09:46.975] [ngap] [debug] Initial Context Setup Request received
+[2024-07-23 07:09:46.976] [nas] [debug] Registration accept received
+[2024-07-23 07:09:46.976] [nas] [info] UE switches to state [MM-REGISTERED/NORMAL-SERVICE]
+[2024-07-23 07:09:46.976] [nas] [debug] Sending Registration Complete
+[2024-07-23 07:09:46.976] [nas] [info] Initial Registration is successful
+[2024-07-23 07:09:46.976] [nas] [debug] Sending PDU Session Establishment Request
+[2024-07-23 07:09:46.976] [nas] [debug] UAC access attempt is allowed for identity[0], category[MO_sig]
+[2024-07-23 07:09:47.182] [nas] [debug] Configuration Update Command received
+[2024-07-23 07:09:47.206] [ngap] [info] PDU session resource(s) setup for UE[1] count[1]
+[2024-07-23 07:09:47.206] [nas] [debug] PDU Session Establishment Accept received
+[2024-07-23 07:09:47.207] [nas] [info] PDU Session establishment is successful PSI[1]
+[2024-07-23 07:09:47.239] [app] [info] Connection setup for PDU session[1] is successful, TUN interface[uesimtun0, 10.45.0.2] is up.
+```
