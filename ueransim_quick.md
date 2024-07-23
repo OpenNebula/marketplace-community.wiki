@@ -68,13 +68,9 @@ We'll be using longhorn persistent storage as it is required by the MongoDB pod 
 
 * Virtual Network ID of the public network (``0`` in the example below)
 * Virtual Network ID of the OneKE private network (``1`` in the example below)
-* An IP range from the private network for MetalLB (``192.168.150.50-192.168.150.80`` in the example below)
+* An IP range from the private network for MetalLB (``192.168.150.50-192.168.150.80`` in the example below). We recommend that you put this IPs on hold in the network so they are not used by any worker or storage node.
 
-
-
-
-
-Simple create a file with all this configuration parameters:
+Now you can create a file with all this configuration parameters. :warning: Note ``network_values`` and ``ONEAPP_K8S_METALLB_RANGE`` attributes that **needs to be updated** with your own information:
 
 ```shell
 $ cat >./OneKE5G-instantiate <<'EOF'
