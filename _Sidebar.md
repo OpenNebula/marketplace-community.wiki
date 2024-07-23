@@ -7,4 +7,9 @@
     * [Release Notes](lithops_release)
     * [Overview](lithops_intro)
     * [Quick Start](lithops_quick)
-    * [Features and usage](lithops_feature)
+    * [Features](lithops_feature)
+  * UERANSIM
+    * [Release Notes](ueransim_release)
+    * [Overview](ueransim_intro)
+    * [Quick Start](ueransim_quick)
+    * [Features](ueransim_feature)
