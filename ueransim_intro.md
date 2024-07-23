@@ -8,6 +8,13 @@ This appliance includes a pre-installed version of the [UERANSIM](https://github
 
 ## Architecture of the 5G network
 
+The following diagram shows the architecture of the target scenario, it consists of the following components:
+
+* The UERANSIM appliance that will simulate the gNodeB and UE elements
+* A OneKE kubernetes cluster that will be used to simplify the deployment of the 5G core
+* A 5G network core, in our case we'll be using [Open5GS](https://open5gs.org/)
+
+In the next section we will describe how to manually deploy this architecture.
 
 ```
     ┌──────────────────┐                                                       
@@ -40,3 +47,4 @@ This appliance includes a pre-installed version of the [UERANSIM](https://github
 └──  ──  ──  ──  ──  ──  ──  ──  ──  ──  ──  ──  ──  ──  ──  ──  ───   ──┘     
 
 ```
+
