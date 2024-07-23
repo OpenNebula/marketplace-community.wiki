@@ -1,4 +1,4 @@
-# Features and usage
+# Features
 
 This appliance comes with Lithops installed globally with pip3, following Lithops [official install guide](https://lithops-cloud.github.io/docs/source/install_lithops.html), including the following features:
 
