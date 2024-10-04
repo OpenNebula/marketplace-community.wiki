@@ -8,7 +8,7 @@ This appliance deploys an Ubuntu instance with preinstalled Lithops, ready to ru
 
 The latest version of Lithops appliance can be downloaded from the OpenNebula public Marketplace:
 
-* TODO add links
+* [Service Lithops](https://community-marketplace.opennebula.io/appliance/695ab19e-23dc-11ef-a2b8-59beec9fdf86)
 
 ## Components
 
