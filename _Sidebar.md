@@ -8,6 +8,7 @@
     * [Overview](lithops_intro)
     * [Quick Start](lithops_quick)
     * [Features](lithops_feature)
+    * [OneFlow Service](lithops_service)
   * UERANSIM
     * [Release Notes](ueransim_release)
     * [Overview](ueransim_intro)
