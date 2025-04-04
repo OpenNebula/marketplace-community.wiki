@@ -21,7 +21,7 @@ The parameters should be provided in the CONTEXT section of the Virtual Machine 
 | ONEAPP_UERAN_AMF_PORT          | AMF_PORT                                                            |
 | ONEAPP_UERAN_SST_ID            | List of supported S-NSSAIs by this gNB slices                       |
 | ONEAPP_UERAN_UE_IMSI           | IMSI number of the UE. IMSI = [MCC\|MNC\|MSISDN] (total 15 digits)  |
-| ONEAPP_UERAN_SUBSCRIPTOIN_KEY  | Permanent subscription key                                          |
+| ONEAPP_UERAN_SUBSCRIPTION_KEY  | Permanent subscription key                                          |
 | ONEAPP_UERAN_OPERATOR_CODE     | Operator code (OP or OPC) of the UE                                 |
 | ONEAPP_UERAN_VNF_IP            | IP of the virtual router to connect to the OneKE cluster            |
 | ONEAPP_UERAN_CORE_SUBNET       | Subnet assigned to the 5G core services                             |
