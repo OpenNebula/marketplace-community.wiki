@@ -19,3 +19,8 @@ OpenNebula Community Marketplace provides a simple way to integrate your cloud w
     * [Overview](ueransim_intro)
     * [Quick Start](ueransim_quick)
     * [Features](ueransim_feature)
+  * RabbitMQ
+    * [Release Notes](rabbitmq_release)
+    * [Overview](rabbitmq_intro)
+    * [Quick Start](rabbitmq_quick)
+    * [Features](rabbitmq_feature)
