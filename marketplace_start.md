@@ -44,3 +44,4 @@ Check if the community marketplace has been created:
 onemarket list
 ```
 
+One needs to wait a bit for available appliances showing up in the list.
