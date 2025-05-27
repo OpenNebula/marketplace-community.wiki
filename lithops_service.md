@@ -1,21 +1,22 @@
 # Lithops OneFlow Service
 
-The Lithops OneFlow Service Template provides a way of deploying a Lithops environment using OpenNebula's compute backend and MinIO as a storage bakend. This template will deploy a kubernetes cluster based on [OneKE appliance](https://github.com/OpenNebula/one-apps/wiki/oneke_intro) with a storage role based on [MinIO appliance](https://github.com/OpenNebula/one-apps/wiki/minio_intro) and a lithops role that has a preinstalled [Lithops](https://github.com/OpenNebula/lithops), currently using branch f-569, with the configuration defined by the templates.
+The Lithops OneFlow Service provides a way of deploying a Lithops environment using Lithops Worker compute backend and MinIO as a storage bakend. This template will deploy a Lithops Client role that has a preinstalled [Lithops](https://github.com/OpenNebula/lithops), currently using branch f-569, with a storage role based on [MinIO appliance](https://github.com/OpenNebula/one-apps/wiki/minio_intro), a [RabbitMQ appliance](https://github.com/OpenNebula/marketplace-community/wiki/rabbitmq_intro) as message broker and a Lithops Worker appliances as compute backends.
 
 The following roles are defined:
 
-* **vnf**: Virtual Router that will configure access between the different components. Based on OneKE.
-* **master**: Role for the master node of the k8s cluster. Based on OneKE.
-* **worker**: Role for the worker nodes of the k8s cluster. Based on OneKE.
-* **minio**: MinIO storage backend. It can be configured as Single-Node or Multi-Node following MinIO appliance's documentation.
-* **lithops**: Ubuntu based VM template with a preconfigured working Lithops installation, that will be configured to use the k8s cluster as compute backend and the MinIO server as storage backend.
+* **Lithops - Client**: Ubuntu based VM template with a preconfigured working Lithops installation, that will be configured to use the Lithops Worker as compute backend, RabbitMQ as message broker and the MinIO server as storage backend.
+* **Lithops - Worker**: Role for the Lithops backend computing.
+* **Lithops - Virtual Router**: Virtual Router that will configure access between the different components. Based on Service Virtual Router.
+* **Lithops - MinIO**: MinIO storage backend. It can be configured as Single-Node or Multi-Node following MinIO appliance's documentation.
+* **RabbitMQ**: RabbitMQ AMQP message broker. Used to distribute Lithops Client messages to backend nodes.
 
-## Downloading and Deploying Lithops Service Template
 
-1. Download the `Lithops Service Template` appliance from the OpenNebula Community Marketplace:
+## Downloading and Deploying Lithops Service
+
+1. Download the `Lithops Service` appliance from the OpenNebula Community Marketplace:
 
    ```shell
-   $ onemarketapp export 'Lithops Service Template' 'Lithops Service Template' --datastore default
+   $ onemarketapp export 'Lithops Service' 'Lithops Service' --datastore default
    ```
 2. Adjust Lithops Service Template to your needs. Add the necessary additional drives to the MinIO template as documented in the [MinIO -Quick Start](https://github.com/OpenNebula/one-apps/wiki/minio_quick) guide. You can also set the CPU and RAM for the VMs in each role.
 3. Configure networks for the Lithops Service Template, by selecting the OpenNebula existing private and public networks that the service will use. 
