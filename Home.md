@@ -1,6 +1,6 @@
 # Home
 
-OpenNebula Community Marketplace provides a simple way to integrate your cloud with popular application/image providers created by OpenNebula Community. Think of them as external datastores (more info on marketplaces and appliances can be found [here](https://docs.opennebula.io/stable/marketplace/index.html)).
+OpenNebula Community Marketplace provides a simple way to integrate your cloud with popular application/image providers created by OpenNebula Community. Think of them as external datastores (more info on marketplaces and appliances can be found [here](https://docs.opennebula.io/7.0/product/apps-marketplace/)).
 
 ## Contents
 
