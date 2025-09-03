@@ -24,3 +24,9 @@ OpenNebula Community Marketplace provides a simple way to integrate your cloud w
     * [Overview](rabbitmq_intro)
     * [Quick Start](rabbitmq_quick)
     * [Features](rabbitmq_feature)
+  * srsRAN
+    * [Documentation](https://github.com/OpenNebula/marketplace-community/blob/master/appliances/srsran/README.md)
+    * [Changelog](https://github.com/OpenNebula/marketplace-community/blob/master/appliances/srsran/CHANGELOG.md)
+  * openFGS
+    * [Documentation](https://github.com/OpenNebula/marketplace-community/blob/master/appliances/openfgs/README.md)
+    * [Changelog](https://github.com/OpenNebula/marketplace-community/blob/master/appliances/openfgs/CHANGELOG.md)
