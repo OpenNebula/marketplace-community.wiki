@@ -21,3 +21,6 @@
   * openFGS
     * [Documentation](https://github.com/OpenNebula/marketplace-community/blob/master/appliances/openfgs/README.md)
     * [Changelog](https://github.com/OpenNebula/marketplace-community/blob/master/appliances/openfgs/CHANGELOG.md)
+  * Nextcloud All-in-One Appliance
+    * [Documentation](https://github.com/OpenNebula/marketplace-community/blob/master/appliances/nextcloud-suse/README.md)
+    * [Changelog](https://github.com/OpenNebula/marketplace-community/blob/master/appliances/nextcloud-suse/CHANGELOG.md)
