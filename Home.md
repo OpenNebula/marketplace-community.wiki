@@ -18,3 +18,4 @@ OpenNebula Community Marketplace provides a simple way to integrate your cloud w
 | srsRAN    | [Documentation](https://github.com/OpenNebula/marketplace-community/blob/master/appliances/srsran/README.md), [Changelog](https://github.com/OpenNebula/marketplace-community/blob/master/appliances/srsran/CHANGELOG.md) |
 | openFGS   | [Documentation](https://github.com/OpenNebula/marketplace-community/blob/master/appliances/openfgs/README.md), [Changelog](https://github.com/OpenNebula/marketplace-community/blob/master/appliances/openfgs/CHANGELOG.md) |
 | NixOS |  NixOS 25.05 (cloud-init) |
+| Nextcloud All-in-One Appliance   | [Documentation](https://github.com/OpenNebula/marketplace-community/blob/master/appliances/nextcloud-suse/README.md), [Changelog](https://github.com/OpenNebula/marketplace-community/blob/master/appliances/nextcloud-suse/CHANGELOG.md) |
